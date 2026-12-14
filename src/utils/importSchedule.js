@@ -1,3 +1,5 @@
+import { parseDlsuSchedule } from './dlsuSchedule.js';
+
 const DAY_NAMES = {
   M: 'Monday',
   MON: 'Monday',
@@ -84,7 +86,23 @@ const normalizeTime = (value) => {
 /**
  * Convert copied enrollment data into the event objects used by the schedule.
  */
-export const parseImportedSchedule = (rawText, idSeed = Date.now()) => {
+export const parseImportedSchedule = (rawText, idSeed = Date.now(), school = 'ADU') => {
+  if (school === 'DLSU') {
+    const colorByCourse = new Map();
+    return parseDlsuSchedule(rawText).map((session, index) => ({
+      ...session,
+      id: `${idSeed}${index}`,
+      color: colorForCourse(session.subject, colorByCourse),
+    }));
+  }
+  if (school !== 'ADU') {
+    throw new Error('Select a supported school.');
+  }
+  return parseAduSchedule(rawText, idSeed);
+};
+
+// ADU Live lists each enrollment as four lines, with all weekdays on one line.
+const parseAduSchedule = (rawText, idSeed) => {
   const lines = rawText
     .split(/\r?\n/)
     .map(cleanLine)

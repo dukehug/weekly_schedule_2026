@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.3 - December 14, 2026
+
+### Added
+- When importing your class schedule, you can select Adamson University (ADU) or De La Salle University (DLSU). Simply paste your school schedule to add all class sessions for every course at once.
+- Thanks, Nathan Stephen Tan 
+
 ## 2.7.2 - August 4, 2026
 
 ### Added

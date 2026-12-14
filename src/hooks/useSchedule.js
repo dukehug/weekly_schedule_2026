@@ -17,8 +17,8 @@ export const useSchedule = ({ storage = localStorage, track = trackEvent } = {})
     track('save_schedule', { session_count: events.length });
   };
 
-  const importSchedule = (rawText) => {
-    const importedEvents = parseImportedSchedule(rawText);
+  const importSchedule = (rawText, school) => {
+    const importedEvents = parseImportedSchedule(rawText, Date.now(), school);
     setEvents(importedEvents);
     persistEvents(importedEvents, storage);
     track('import_schedule', { session_count: importedEvents.length });
